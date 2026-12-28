@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>DriveAware · Weather awareness concept</title>
+<style>
+:root{--ink:#142e3a;--muted:#55707a;--line:#dae5e5;--paper:#f4f7f5;--teal:#087a75;--deep:#103e42;--ice:#215c9b;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:var(--sans);color:var(--ink);font-size:15px}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #0a8d8a;outline-offset:4px}button:disabled{opacity:.48;cursor:default}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1440px;margin:auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:850;font-size:21px;letter-spacing:-.8px;display:flex;align-items:center;gap:9px}.brand-icon{width:32px;height:32px;border-radius:11px;background:var(--deep);display:grid;place-items:center;color:white;font-size:22px}.top small{font-size:12px;font-weight:750;color:var(--muted);text-align:right}.main{max-width:1440px;margin:auto;padding:25px 32px 18px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin:0 0 23px}.intro h1{font-weight:800;font-size:clamp(28px,3.3vw,46px);line-height:1.04;letter-spacing:-1.8px;margin:0 0 9px}.intro p{margin:0;color:var(--muted);max-width:760px;line-height:1.45}.sim-tag{border:1px solid #d5e2db;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:750;white-space:nowrap;color:#486358;background:#f9fcfa}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:18px;align-items:start}.left,.right{min-width:0}.nav{background:#f7faf8;border-radius:22px;overflow:hidden;border:1px solid #cbdcda;box-shadow:0 10px 25px rgba(33,62,59,.08)}.navtop{height:73px;padding:14px 19px;display:flex;align-items:center;gap:14px;background:#173f43;color:#fff}.arrow{font-size:35px;font-weight:600;line-height:1;color:#b8f0df}.navtop strong{display:block;font-size:23px;letter-spacing:-.45px}.navtop small{display:block;color:#b7d6d1;font-size:12px;margin-top:3px}.navtop .right-caption{margin-left:auto;text-align:right;letter-spacing:0;font-size:11px;color:#b7d6d1;font-weight:700}.map{height:383px;position:relative;isolation:isolate;overflow:hidden;background:#e7efea}.map canvas{display:block;width:100%;height:100%}.maplabel{position:absolute;left:16px;top:15px;background:rgba(255,255,255,.92);border:1px solid #e1e9e5;border-radius:9px;padding:8px 10px;font-size:11px;color:#47605b;font-weight:700;max-width:calc(100% - 118px)}.hud{position:absolute;right:16px;top:14px;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:90px}.speed{border-radius:13px;border:2px solid #243342;background:#fff;padding:7px 3px 6px;color:#172b35;text-align:center;box-shadow:0 3px 10px #284b5122}.speed span{display:block;font-size:10px;font-weight:850;letter-spacing:.6px}.speed strong{font-size:38px;line-height:1.1;letter-spacing:-2px}.speed small{display:block;font-size:10px;color:#55707a}.temp{background:#fff;border-radius:13px;border:1px solid #cfded8;padding:9px 5px 7px;text-align:center;box-shadow:0 4px 10px #284b511a}.temp[hidden]{display:none}.temp .reading{display:flex;justify-content:center;gap:4px;align-items:center;font-size:24px;font-weight:800;letter-spacing:-1.1px;line-height:1.25}.temp .symbol{font-size:19px;font-weight:700;letter-spacing:0}.temp .sub{font-size:10px;font-weight:650;color:#526c72;margin-top:4px}.temp.cold{background:#edf5ff;border-color:#8baed7;color:#174e93}.temp.cold .sub{color:#194d87}.scale{position:absolute;bottom:12px;left:15px;color:#49645d;font-size:10px;background:#ffffffd9;border-radius:7px;padding:5px 8px}.navbottom{background:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.navbottom strong{font-size:17px;display:block}.navbottom small{font-size:12px;color:var(--muted)}.progress{height:5px;border-radius:10px;background:#e4eeeb;overflow:hidden;width:118px}.progress i{height:100%;background:#0b8079;display:block;transition:width .3s}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px 17px 16px;box-shadow:0 3px 15px rgba(22,46,58,.035)}.card+.card{margin-top:13px}.card-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.card-title h2{font-size:16px;margin:0;letter-spacing:-.25px}.card-title .small{font-size:11px;font-weight:700;color:var(--muted)}.scenes{display:grid;grid-template-columns:1fr 1fr;gap:7px}.scenario{background:#f6f8f7;border:1px solid #e1e9e5;border-radius:10px;padding:8px 10px;text-align:left;min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:3px}.scenario strong{font-size:12px;line-height:1.2}.scenario small{font-size:10px;color:#567078}.scenario[aria-pressed=true]{border-color:#07827a;background:#e5f4ef;box-shadow:inset 0 0 0 1px #07827a}.controls{display:flex;gap:7px;margin-top:11px}.primary,.secondary{border-radius:10px;padding:9px 12px;border:1px solid #dce6e4;min-height:38px;font-size:12px;font-weight:750;white-space:nowrap;background:#fff}.primary{background:#0d706a;color:#fff;border-color:#0d706a;flex:1}.secondary{flex:0 0 auto}.unitrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}.unitrow>span{font-size:12px;font-weight:650}.units{display:flex;background:#f0f4f1;border-radius:9px;padding:3px;gap:2px}.units button{border:0;border-radius:7px;background:transparent;padding:5px 11px;font-size:12px;font-weight:750;color:#4d676c}.units button[aria-pressed=true]{background:#fff;color:#0d5959;box-shadow:0 1px 3px #12222217}.status{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}.status-dot{height:10px;width:10px;border-radius:50%;background:#087a75;box-shadow:0 0 0 4px #e5f3ee}.status.inactive .status-dot{background:#a46c31;box-shadow:0 0 0 4px #fbf0e6}.status.cold .status-dot{background:#3a76b6;box-shadow:0 0 0 4px #e7f1ff}.reason{font-size:13px;line-height:1.45;color:#526c72;margin:9px 0 11px;min-height:36px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}.check{background:#f5f8f6;border-radius:8px;padding:8px 9px;min-width:0}.check small{font-size:10px;color:#647b7e;display:block;margin-bottom:4px}.check strong{font-weight:750;font-size:12px;white-space:normal}.note{font-size:11px;line-height:1.5;color:#647b7e;margin:12px 2px 0}.foot{margin:16px 2px 0;font-size:11px;color:#557078;display:flex;justify-content:space-between;gap:12px;line-height:1.45}.foot strong{color:#345b61}.legend-dot{display:inline-block;background:#0e746d;width:8px;height:8px;border-radius:100%;margin-right:4px}.screenreader{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}.micro{font-size:10px;color:#60777d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.intro{align-items:flex-start}.map{height:390px}.right{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card+.card{margin-top:0}.top,.main{padding-left:18px;padding-right:18px}}@media(max-width:600px){.top{padding:13px 14px}.main{padding:19px 14px}.intro{display:block}.intro h1{font-size:32px;letter-spacing:-1px}.sim-tag{display:inline-block;margin-top:12px}.right{display:block}.card+.card{margin-top:12px}.map{height:345px}.navtop{height:66px;padding:11px 14px}.navtop strong{font-size:20px}.navtop .right-caption{display:none}.navbottom{padding:12px 15px}.hud{right:11px;top:12px;width:79px}.speed strong{font-size:34px}.temp .reading{font-size:21px}.foot{display:block}.foot span{display:block;margin:5px 0}.maplabel{left:10px;top:12px}.progress{width:75px}.scenes{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><span class="brand-icon" aria-hidden="true">↗</span>DriveAware</div><small>Independent product concept · v0.1</small></div></header>
+<main class="main">
+<section class="intro"><div><h1>See the temperature.<br>Stay aware of the change.</h1><p>A glanceable outside-temperature indicator for active navigation, designed to hide when information cannot be trusted.</p></div><div class="sim-tag">● Interactive simulation</div></section>
+<div class="layout">
+<section class="left" aria-label="Illustrative navigation display">
+<div class="nav">
+  <div class="navtop"><div class="arrow" aria-hidden="true">↑</div><div><strong>Continue south</strong><small>I-5 corridor · Portland</small></div><span class="right-caption">ILLUSTRATIVE NAVIGATION<br>NOT LIVE DIRECTIONS</span></div>
+  <div class="map"><canvas id="routeMap" aria-label="Schematic route showing Seattle, Tacoma, Olympia and Portland" role="img"></canvas><div class="maplabel">Schematic route · simulated drive</div>
+  <div class="hud" aria-label="Driving information"><div class="speed"><span>SPEED LIMIT</span><strong>60</strong><small>mph · demo</small></div><div class="temp" id="temp" aria-label="Outside air temperature"><div class="reading"><span class="symbol" id="symbol" aria-hidden="true">°</span><span id="reading">8°C</span></div><div class="sub" id="tempLabel">Outside air</div></div></div>
+  <div class="scale">Illustration only · not to scale</div></div>
+  <div class="navbottom"><div><strong id="location">Seattle → Portland</strong><small id="subLocation">Departure · conditions may change</small></div><div><div class="progress" aria-hidden="true"><i id="progress" style="width:7%"></i></div><small id="stepText">1 of 7</small></div></div>
+</div>
+<p class="note"><strong>Safety boundary:</strong> Air temperature is not road-surface temperature. Ice is possible above freezing. This prototype does not predict road safety or provide actual navigation.</p>
+</section>
+<aside class="right">
+<div class="card">
+<div class="card-title"><h2>Drive simulation</h2><span class="small">Choose a state</span></div>
+<div class="scenes" id="scenes"></div>
+<div class="controls"><button class="primary" id="play">▶ Play 30-second demo</button><button class="secondary" id="prev" aria-label="Previous scenario">←</button><button class="secondary" id="next" aria-label="Next scenario">→</button><button class="secondary" id="reset" aria-label="Reset simulation">↺</button></div>
+<div class="unitrow"><span>Display unit</span><div class="units" id="units"><button id="celsius" aria-pressed="true">°C</button><button id="fahrenheit" aria-pressed="false">°F</button></div></div>
+</div>
+<div class="card">
+<div class="card-title"><h2>Weather data validation</h2><span class="small">Demo diagnostics</span></div>
+<div class="status" id="status" aria-live="polite"><span class="status-dot"></span><span id="statusText">Temperature shown</span></div>
+<div class="reason" id="reason">A fresh weather sample is available at the current location.</div>
+<div class="checks"><div class="check"><small>Connectivity</small><strong id="net">Online</strong></div><div class="check"><small>Data age</small><strong id="age">2 min</strong></div><div class="check"><small>Location match</small><strong id="distance">0.6 km</strong></div><div class="check"><small>Weather source</small><strong id="source">Simulated</strong></div></div>
+<p class="note">Illustrative freshness and distance gates: 10 min and 5 km. Production limits need provider and safety validation.</p>
+</div>
+</aside>
+</div>
+<footer class="foot"><span><strong>DriveAware</strong> · Not affiliated with Apple or Google.</span><span>No live weather, location tracking, account, or API key required.</span></footer>
+</main>
+<script id="core">
+/* Pure validation logic — kept independent for unit testing. */
+const LIMITS = Object.freeze({maxAgeMinutes:10,maxDistanceKm:5,nearFreezingC:3});
+const SCENARIOS = [
+ {title:'Departure',label:'8°C · fresh',where:'Seattle',detail:'Departure · conditions may change',progress:.06,connected:true,sample:{c:8,age:2,distance:.6}},
+ {title:'Cooling',label:'3°C · near freezing',where:'Tacoma',detail:'Cooling conditions · awareness cue',progress:.27,connected:true,sample:{c:3,age:1,distance:.4}},
+ {title:'Freezing',label:'0°C · highlight',where:'Olympia',detail:'Air temperature at freezing',progress:.44,connected:true,sample:{c:0,age:2,distance:.9}},
+ {title:'Stale data',label:'12 min old · hidden',where:'South of Olympia',detail:'Freshness gate · indicator hidden',progress:.57,connected:true,sample:{c:-1,age:12,distance:1}},
+ {title:'Offline',label:'Network lost · hidden',where:'Lewis County',detail:'Connectivity lost · indicator hidden',progress:.72,connected:false,sample:{c:-1,age:2,distance:.3}},
+ {title:'Reconnecting',label:'Awaiting sample · hidden',where:'Near Vancouver',detail:'Connection restored · awaiting new data',progress:.89,connected:true,sample:null},
+ {title:'Recovered',label:'2°C · fresh',where:'Portland',detail:'New valid sample · indicator restored',progress:.98,connected:true,sample:{c:2,age:1,distance:.5}}
+];
+function evaluate(s){
+ if(s.connected!==true)return {show:false,reason:'Connection unavailable. Hide the reading, even if a cached sample exists.'};
+ const p=s.sample;
+ if(!p||![p.c,p.age,p.distance].every(Number.isFinite)||p.age<0||p.distance<0)return {show:false,reason:'No new valid weather sample is available. Wait for data before restoring the indicator.'};
+ if(p.age>LIMITS.maxAgeMinutes)return {show:false,reason:'The weather sample is too old. Hide rather than reuse stale data.'};
+ if(p.distance>LIMITS.maxDistanceKm)return {show:false,reason:'The sample is not sufficiently local. Hide until location-relevant data is available.'};
+ return {show:true,cold:p.c<=LIMITS.nearFreezingC,c:p.c,reason:p.c<=LIMITS.nearFreezingC?'Fresh outside-air temperature near or below freezing. A subtle cue prompts awareness; it does not establish road conditions.':'A fresh local outside-air temperature is available. No statement about road safety is made.'};
+}
+function formatTemp(c,unit){return Math.round(unit==='F'?c*9/5+32:c)+'°'+unit}
+</script>
+<script>
+const $=s=>document.getElementById(s); let selected=0,unit='C',timer=null;
+const canvas=$('routeMap'), ctx=canvas.getContext('2d');
+function drawMap(){
+ const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=r.width,h=r.height;ctx.fillStyle='#e8f0e9';ctx.fillRect(0,0,w,h);
+ const X=x=>x*w,Y=y=>y*h;
+ function line(points,color,width,dash=[]){ctx.beginPath();ctx.lineWidth=width;ctx.strokeStyle=color;ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(dash);points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();ctx.setLineDash([]);}
+ function polygon(points,c){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.closePath();ctx.fillStyle=c;ctx.fill()}
+ polygon([[0,0],[.30,0],[.27,.10],[.20,.16],[.21,.23],[.10,.27],[.18,.34],[.13,.43],[0,.49]],'#c5dce0');
+ polygon([[0,.74],[.13,.77],[.31,.89],[.48,.93],[.65,.86],[.83,.90],[1,.87],[1,.93],[.83,.97],[.66,.91],[.49,.99],[.30,.95],[.11,.82],[0,.81]],'#c5dce0');
+ polygon([[.58,0],[.95,0],[1,.35],[.81,.40],[.75,.20],[.68,.30],[.53,.21]],'#d3e6d3');
+ polygon([[.05,.44],[.26,.37],[.38,.56],[.32,.77],[.10,.72],[0,.58]],'#d8e8d8');
+ polygon([[.73,.46],[1,.37],[1,.76],[.83,.82],[.71,.70],[.61,.67]],'#d5e6d5');
+ for(let i=0;i<10;i++){let y=(i+.5)/10;line([[.02,y],[.25,y+.02*Math.sin(i)],[.54,y-.018],[.78,y+.03*Math.cos(i)],[1,y-.02]],'#f9fcf9',1.7)}
+ for(let i=0;i<8;i++){let x=(i+.5)/8;line([[x,0],[x+.026,.22],[x-.015,.47],[x+.04,.70],[x-.02,1]],'#f9fcf9',1.5)}
+ const route=[[.43,.13],[.44,.23],[.50,.31],[.43,.40],[.40,.49],[.45,.59],[.49,.70],[.52,.80],[.59,.88],[.57,.95]];
+ line(route,'#fff',12);line(route,'#6c9d9a',7);
+ function pos(t){let idx=t*(route.length-1),a=route[Math.floor(idx)],b=route[Math.min(route.length-1,Math.floor(idx)+1)],f=idx%1;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+ const t=SCENARIOS[selected].progress,complete=route.slice(0,Math.floor(t*(route.length-1))+1);complete.push(pos(t));line(complete,'#087770',7);
+ const points=[['Seattle',.43,.13,-1],['Tacoma',.50,.31,1],['Olympia',.40,.49,-1],['Portland',.57,.95,1]];
+ ctx.font='600 12px system-ui,sans-serif';ctx.textBaseline='middle';
+ points.forEach(([name,x,y,side])=>{ctx.beginPath();ctx.arc(X(x),Y(y),4,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#437a73';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#405e58';ctx.textAlign=side===1?'left':'right';ctx.fillText(name,X(x)+side*11,Y(y)+(name==='Portland'?-10:0));});
+ ctx.font='italic 11px system-ui,sans-serif';ctx.fillStyle='#749a99';ctx.textAlign='center';ctx.fillText('Puget Sound',X(.12),Y(.2));
+ const p=pos(t);ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),16,0,Math.PI*2);ctx.fillStyle='#08777025';ctx.fill();ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),9,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),6,0,Math.PI*2);ctx.fillStyle='#087770';ctx.fill();
+}
+function render(){
+ const s=SCENARIOS[selected],r=evaluate(s);
+ $('temp').hidden=!r.show;$('temp').classList.toggle('cold',!!r.cold);
+ if(r.show){$('reading').textContent=formatTemp(r.c,unit);$('symbol').textContent=r.cold?'❄':'🌡';$('tempLabel').textContent=r.cold?'Near freezing':'Outside air';$('temp').setAttribute('aria-label','Outside air '+formatTemp(r.c,unit)+(r.cold?', near or below freezing':''));}
+ else {$('reading').textContent='';$('symbol').textContent='';$('temp').setAttribute('aria-label','Outside air temperature unavailable');}
+ $('statusText').textContent=r.show?(r.cold?'Temperature shown · cold cue':'Temperature shown'):'Temperature hidden';
+ $('status').className='status'+(!r.show?' inactive':r.cold?' cold':'');
+ $('reason').textContent=r.reason;$('net').textContent=s.connected?'Online':'Offline';$('age').textContent=s.sample?s.sample.age+' min':'Unavailable';$('distance').textContent=s.sample?s.sample.distance+' km':'Unavailable';$('source').textContent=s.sample?'Simulated sample':'Awaiting sample';
+ $('location').textContent=s.where;$('subLocation').textContent=s.detail;$('progress').style.width=(s.progress*100)+'%';$('stepText').textContent=(selected+1)+' of '+SCENARIOS.length;
+ Array.from($('scenes').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+ $('prev').disabled=selected===0;$('next').disabled=selected===SCENARIOS.length-1;
+ $('celsius').setAttribute('aria-pressed',String(unit==='C'));$('fahrenheit').setAttribute('aria-pressed',String(unit==='F'));
+ drawMap();
+}
+function stop(){if(timer!==null){clearInterval(timer);timer=null}$('play').textContent='▶ Play 30-second demo';}
+function select(i){selected=Math.max(0,Math.min(SCENARIOS.length-1,i));render()}
+SCENARIOS.forEach((s,i)=>{const b=document.createElement('button');b.className='scenario';b.innerHTML='<strong>'+s.title+'</strong><small>'+s.label+'</small>';b.addEventListener('click',()=>{stop();select(i)});$('scenes').append(b)});
+$('play').onclick=()=>{if(timer!==null){stop();return}select(0);$('play').textContent='⏸ Pause demo';timer=setInterval(()=>{if(selected===SCENARIOS.length-1){stop();return}select(selected+1)},4300)};
+$('prev').onclick=()=>{stop();select(selected-1)};$('next').onclick=()=>{stop();select(selected+1)};$('reset').onclick=()=>{stop();select(0)};
+$('celsius').onclick=()=>{unit='C';render()};$('fahrenheit').onclick=()=>{unit='F';render()};
+new ResizeObserver(drawMap).observe(canvas);render();
+</script>
+</body></html>

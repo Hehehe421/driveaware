@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const src=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
+const c=vm.createContext({});vm.runInContext(src,c);
+const evaluate=s=>vm.runInContext('evaluate('+JSON.stringify(s)+')',c);
+const sample={c:8,age:2,distance:.2};
+let n=0;function test(name,fn){fn();n++;console.log('PASS',name)}
+test('valid current sample is shown',()=>assert.equal(evaluate({connected:true,sample}).show,true));
+test('temperature at freezing gets cue',()=>assert.equal(evaluate({connected:true,sample:{...sample,c:0}}).cold,true));
+test('warm temperature not classified as safe',()=>assert.equal(evaluate({connected:true,sample}).cold,false));
+test('offline hides cached valid sample',()=>assert.equal(evaluate({connected:false,sample}).show,false));
+test('missing sample after reconnect hides',()=>assert.equal(evaluate({connected:true,sample:null}).show,false));
+test('stale sample hidden',()=>assert.equal(evaluate({connected:true,sample:{...sample,age:11}}).show,false));
+test('exact age boundary accepted in demo',()=>assert.equal(evaluate({connected:true,sample:{...sample,age:10}}).show,true));
+test('out of area sample hidden',()=>assert.equal(evaluate({connected:true,sample:{...sample,distance:6}}).show,false));
+test('invalid sample hidden',()=>assert.equal(evaluate({connected:true,sample:{...sample,c:null}}).show,false));
+test('negative metadata rejected',()=>assert.equal(evaluate({connected:true,sample:{...sample,age:-1}}).show,false));
+test('valid fresh sample restores temperature',()=>assert.equal(evaluate({connected:true,sample:{...sample,c:2}}).show,true));
+test('freezing point converts to 32°F',()=>assert.equal(vm.runInContext("formatTemp(0,'F')",c),'32°F'));
+console.log(n+' tests passed.');
