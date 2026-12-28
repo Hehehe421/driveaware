@@ -39,16 +39,7 @@ The mock gates (maximum sample age 10 minutes, maximum distance 5 km; cold cue a
 - `index.html`: single-file browser prototype, including deterministic scenarios and validation logic.
 - `test.mjs`: standalone validation tests.
 - `PRODUCT_BRIEF.md`: problem, scope, acceptance criteria and evaluation plan.
-- `SUBMISSION_KIT.md`: feedback text, channels, and a small user-validation guide.
 
-## Publishing to GitHub Pages
-1. Sign into your personal GitHub account and create a repository (suggested: `driveaware`). Choose public only if you intend to share it openly.
-2. Unzip the package and upload the files inside the `driveaware` folder (not the folder itself), or initialize and push a Git repository from that folder.
-3. In GitHub, enable Pages from the main branch, root directory. Verify that `index.html` opens, the sequence advances, and temperature disappears in offline/stale states.
-4. Replace the prototype link placeholder in the Google submission with your actual published URL. Review the Apple feedback instructions before sending.
-5. Choose a license if you want others to reuse the code. No license is selected here; public viewing and permission to reuse are separate decisions.
-
-The repository and Pages site have not been created or published on your behalf.
 
 ## References
 - Federal Highway Administration, weather-related crashes, 2019–2023 average: https://ops.fhwa.dot.gov/weather/roadimpact.htm
